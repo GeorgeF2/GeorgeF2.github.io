@@ -1,701 +1,633 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jorge Pérez — Robots, Agents &amp; the Great Outdoors</title>
-<meta name="description" content="Jorge Pérez — Technology Solutions Manager at Gemetytec. RFID, RTLS, AMRs and agentic AI, built with seven years of software rigor.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="A personal website for an engineer who builds warehouse automation and AI agent workflows. Visitors watch an animated top-down warehouse floor where a robot drives the aisles and RFID tags light up, type commands into a working terminal, and read about the person's work, career timeline and hobbies. Industrial look with floor-tape yellow, concrete grey and signal blue, like a developer portfolio crossed with a warehouse floor plan.">
+<meta name="description" content="Jorge Pérez builds warehouse systems (AMRs, RFID, RTLS) and wires AI agents into working software. Guadalajara, MX.">
+<meta name="theme-color" content="#14171a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* ============ RESET & TOKENS ============ */
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#0a0e15; --surface:rgba(255,255,255,.03); --card:#0f1522;
-  --border:rgba(148,163,184,.15); --text:#e8edf5; --muted:#94a3b8; --faint:#64748b;
-  --accent:#f5a524; --accent-2:#2dd4bf; --accent-soft:rgba(245,165,36,.12);
-  --glow:rgba(245,165,36,.30); --grid:rgba(148,163,184,.06);
-  --font-display:'Space Grotesk',system-ui,sans-serif;
-  --font-body:'Inter',system-ui,sans-serif;
-  --font-mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
-  --radius:18px; color-scheme:dark;
+  color-scheme:light dark;
+  --bg:light-dark(#ebe9e3,#131619);
+  --panel:light-dark(#f7f6f2,#1b1f23);
+  --line:light-dark(#cfccc3,#2c3238);
+  --ink:light-dark(#14171a,#ece9e2);
+  --mute:light-dark(#4f555b,#a4a9ae);
+  --tape:#ffd21f;
+  --tape-ink:#14171a;
+  --sig:light-dark(#1f4fff,#6f8cff);
+  --term:#101316;--term-ink:#e6e3da;
+  --head:"Space Grotesk",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
-[data-theme="light"]{
-  --bg:#f7f4ee; --surface:rgba(20,28,45,.03); --card:#ffffff;
-  --border:rgba(20,28,45,.12); --text:#1a2233; --muted:#5b6472; --faint:#8a93a1;
-  --accent:#b45309; --accent-soft:rgba(180,83,9,.10);
-  --glow:rgba(180,83,9,.20); --grid:rgba(20,28,45,.05); color-scheme:light;
-}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{
-  background:var(--bg);color:var(--text);font-family:var(--font-body);
-  line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-  transition:background .4s,color .4s;
-}
-/* glow blobs + grid overlay */
-body::before{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(700px 500px at 12% -8%, var(--accent-soft), transparent 70%),
-    radial-gradient(800px 600px at 95% 30%, rgba(45,212,191,.06), transparent 70%),
-    radial-gradient(600px 500px at 50% 110%, var(--accent-soft), transparent 70%);
-}
-body::after{
-  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse 90% 65% at 50% 0%,black,transparent);
-  mask-image:radial-gradient(ellipse 90% 65% at 50% 0%,black,transparent);
-}
-#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
-nav,header,main,footer{position:relative;z-index:1}
-::selection{background:var(--accent);color:#12100a}
-::-webkit-scrollbar{width:10px}
-::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:#2a3447;border-radius:8px}
-[data-theme="light"] ::-webkit-scrollbar-thumb{background:#c9c3b6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.02em}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+:focus-visible{outline:3px solid var(--sig);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:9;background:var(--tape);color:var(--tape-ink);padding:8px 12px}
 
-.container{width:min(1100px,92%);margin-inline:auto}
-.mono{font-family:var(--font-mono)}
-.accent{color:var(--accent)}
-
-/* ============ PROGRESS & NAV ============ */
-#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:60}
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:50;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:.9rem clamp(1rem,4vw,2.5rem);
-  background:color-mix(in srgb,var(--bg) 72%,transparent);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border);
-}
-.logo{font-family:var(--font-mono);font-weight:600;font-size:1.05rem;color:var(--text);text-decoration:none;letter-spacing:-.02em}
-.logo .cursor{color:var(--accent);animation:blink 1.1s steps(1) infinite}
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.logo{font-family:var(--mono);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.logo b{color:var(--sig)}
+.cursor{display:inline-block;width:.55em;height:1.05em;background:var(--tape);vertical-align:-3px;margin-left:2px;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.nav-links{display:flex;gap:1.6rem}
-.nav-links a{
-  color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500;
-  position:relative;transition:color .25s;
-}
-.nav-links a::after{
-  content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;
-  background:var(--accent);border-radius:2px;transition:width .25s;
-}
-.nav-links a:hover,.nav-links a.active{color:var(--text)}
-.nav-links a.active::after{width:100%}
-#themeToggle{
-  background:var(--surface);border:1px solid var(--border);border-radius:10px;
-  width:38px;height:38px;font-size:1rem;cursor:pointer;color:var(--text);
-  transition:.25s;display:grid;place-items:center;
-}
-#themeToggle:hover{border-color:var(--accent);transform:rotate(-12deg)}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:8px;white-space:nowrap}
+nav a:hover{background:var(--panel)}
+@media(max-width:620px){nav a.hide-s{display:none}nav a{padding:10px 8px}}
 
-/* ============ HERO ============ */
-header.hero{
-  min-height:100svh;display:flex;align-items:center;padding:130px 0 70px;
-}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center}
-.eyebrow{
-  font-family:var(--font-mono);color:var(--accent);font-size:.85rem;letter-spacing:.14em;
-  text-transform:uppercase;margin-bottom:1.1rem;display:flex;align-items:center;gap:.7rem;
-}
-.eyebrow::before{content:"";width:34px;height:1px;background:var(--accent)}
-h1{
-  font-family:var(--font-display);font-weight:700;letter-spacing:-.03em;
-  font-size:clamp(3rem,7.5vw,5.2rem);line-height:1.02;margin-bottom:1.3rem;
-}
-h1 .grad{
-  background:linear-gradient(92deg,var(--accent),#ff7849 70%,var(--accent-2));
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
-}
-.hero p.lede{color:var(--muted);font-size:1.13rem;max-width:34rem;margin-bottom:1.6rem}
-.hero p.lede strong{color:var(--text);font-weight:600}
-.badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
-.badge{
-  font-family:var(--font-mono);font-size:.78rem;color:var(--muted);
-  border:1px solid var(--border);background:var(--surface);
-  padding:.4rem .85rem;border-radius:999px;display:inline-flex;align-items:center;gap:.5rem;
-}
-.dot-live{width:8px;height:8px;border-radius:50%;background:#3fb950;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,185,80,.55)}70%{box-shadow:0 0 0 8px rgba(63,185,80,0)}100%{box-shadow:0 0 0 0 rgba(63,185,80,0)}}
-.cta-row{display:flex;flex-wrap:wrap;gap:.9rem}
-.btn{
-  display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.55rem;border-radius:12px;
-  font-family:var(--font-mono);font-size:.93rem;font-weight:600;text-decoration:none;cursor:pointer;
-  transition:transform .25s,box-shadow .25s,border-color .25s,color .25s;border:1px solid transparent;
-}
-.btn-primary{background:var(--accent);color:#171106;box-shadow:0 8px 26px var(--glow)}
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 34px var(--glow)}
-.btn-ghost{border-color:var(--border);color:var(--text);background:var(--surface)}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+/* hero */
+.hero{padding:clamp(28px,5vw,64px) 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(42px,6.2vw,72px);letter-spacing:-.035em;margin-bottom:22px}
+.hero h1 span{background:linear-gradient(transparent 62%,var(--tape) 62%,var(--tape) 92%,transparent 92%)}
+.lead{font-size:clamp(18px,1.9vw,21px);line-height:1.5;max-width:34em}
+.quote{color:var(--mute);border-left:3px solid var(--tape);padding-left:14px;max-width:32em}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px;padding:0;list-style:none}
+.badges li{font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#2bb673;box-shadow:0 0 0 0 #2bb67388;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #2bb67300}100%{box-shadow:0 0 0 0 #2bb67300}}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--tape);color:var(--tape-ink);border-color:var(--tape)}
 
-/* terminal */
-.terminal{
-  background:#0b0f17;border:1px solid rgba(240,246,252,.12);border-radius:14px;
-  box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(245,165,36,.05);
-  overflow:hidden;font-family:var(--font-mono);font-size:.86rem;
-}
-[data-theme="light"] .terminal{box-shadow:0 24px 60px rgba(20,28,45,.25)}
-.term-bar{
-  display:flex;align-items:center;gap:.5rem;padding:.7rem 1rem;
-  background:rgba(255,255,255,.04);border-bottom:1px solid rgba(240,246,252,.08);
-}
-.term-bar .wdot{width:11px;height:11px;border-radius:50%}
-.wdot.r{background:#ff5f57}.wdot.y{background:#febc2e}.wdot.g{background:#28c840}
-.term-title{margin-left:.6rem;color:#8b949e;font-size:.75rem}
-.term-body{padding:1.2rem 1.3rem 1.4rem;min-height:12.5rem;color:#c9d1d9}
-.term-line{margin-bottom:.35rem;white-space:pre-wrap}
-.prompt{color:#7ee787;font-weight:600}
-.tcursor{display:inline-block;width:.55em;height:1.05em;background:var(--accent);vertical-align:text-bottom;margin-left:2px;animation:blink 1s steps(1) infinite}
-.term-out{color:#8b949e;margin:0 0 .9rem 1.4rem;padding-left:.6rem;border-left:2px solid rgba(245,165,36,.35);white-space:pre-wrap}
+/* floor */
+.floor{position:relative;border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line);aspect-ratio:16/11;box-shadow:0 30px 60px -30px #0005}
+.floor canvas{display:block;width:100%;height:100%;cursor:crosshair}
+.hud{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;pointer-events:none;font-family:var(--mono);font-size:13px}
+.hud span{background:var(--term);color:var(--term-ink);padding:6px 10px;border-radius:7px}
+.hud b{color:var(--tape);font-weight:600}
+.floor-note{font-size:13px;color:var(--mute);margin-top:10px}
 
-/* ============ MARQUEE ============ */
-.marquee{overflow:hidden;border-block:1px solid var(--border);padding:.85rem 0;background:var(--surface)}
-.marquee-track{display:flex;gap:2.6rem;width:max-content;animation:scroll 34s linear infinite}
-.marquee-track span{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.16em;color:var(--faint);white-space:nowrap}
-.marquee-track span i{color:var(--accent);font-style:normal;margin-right:2.6rem}
-@keyframes scroll{to{transform:translateX(-50%)}}
-.marquee:hover .marquee-track{animation-play-state:paused}
+/* ticker */
+.ticker{background:var(--tape);color:var(--tape-ink);overflow:hidden;border-block:2px solid var(--tape-ink)}
+.ticker div{display:flex;gap:40px;width:max-content;padding:14px 0;font-family:var(--head);font-weight:700;font-size:20px;animation:slide 40s linear infinite}
+.ticker span::after{content:"◆";margin-left:40px;font-size:12px;vertical-align:3px}
+@keyframes slide{to{transform:translateX(-50%)}}
 
-/* ============ STATS ============ */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 .5rem}
-.stat{padding:2.2rem 1rem;text-align:center;border-left:1px solid var(--border)}
-.stat:first-child{border-left:none}
-.stat-num{font-family:var(--font-mono);font-size:clamp(1.9rem,4vw,2.7rem);font-weight:600;color:var(--accent);line-height:1.1}
-.stat-label{color:var(--muted);font-size:.86rem;margin-top:.4rem}
+/* terminal band */
+.band{padding:clamp(56px,8vw,96px) 0}
+.dark{background:var(--term);color:var(--term-ink)}
+.termgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.termgrid{grid-template-columns:minmax(0,1fr)}}
+.dark p{color:#b9bdc0}
+.term{border:1px solid #2c3238;border-radius:14px;background:#0a0c0e;font-family:var(--mono);font-size:14.5px;line-height:1.6;overflow:hidden}
+.term .bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid #22272c;align-items:center}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#3a4047}
+.term .bar i:first-child{background:var(--tape)}
+.term .bar small{margin-left:8px;color:#7d848a;font-size:12.5px}
+.out{height:clamp(320px,46vh,440px);overflow-y:auto;padding:14px 16px 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.out .p{color:var(--tape)}.out .c{color:#7fd49c}.out .m{color:#8a9197}.out .s{color:#8fa6ff}
+.out a{color:#8fa6ff}
+.inrow{display:flex;gap:8px;padding:4px 16px 16px;align-items:center}
+.inrow label{color:var(--tape);white-space:nowrap}
+.inrow input{flex:1;background:transparent;border:0;color:var(--term-ink);font:inherit;font-size:16px;caret-color:var(--tape);padding:8px 0}
+.inrow input:focus{outline:none}
+.term:focus-within{border-color:var(--tape)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips button{font:500 14px var(--mono);background:#1b1f23;color:var(--term-ink);border:1px solid #2c3238;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+.chips button:hover{border-color:var(--tape);color:var(--tape)}
 
-/* ============ SECTIONS ============ */
-section{padding:110px 0;scroll-margin-top:90px}
-.sec-head{display:flex;align-items:center;gap:1.2rem;margin-bottom:3.2rem}
-.sec-num{font-family:var(--font-mono);color:var(--accent);font-size:.9rem;font-weight:600}
-.sec-head h2{font-family:var(--font-display);font-weight:700;letter-spacing:-.02em;font-size:clamp(1.7rem,3.6vw,2.4rem)}
-.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
-.sec-sub{color:var(--muted);margin:-2rem 0 2.6rem;max-width:36rem}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.stats div{border-top:2px solid #2c3238;padding-top:14px}
+.stats b{display:block;font:700 clamp(40px,6vw,64px)/1 var(--head);color:var(--tape)}
+.stats span{color:#b9bdc0;font-size:15px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* cards */
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem}
-.card{
-  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
-  padding:1.8rem;position:relative;overflow:hidden;
-  transition:transform .3s,border-color .3s,box-shadow .3s;
-}
-.card::before{
-  content:"";position:absolute;inset:0 0 auto 0;height:3px;
-  background:linear-gradient(90deg,var(--accent),transparent 80%);opacity:0;transition:opacity .3s;
-}
-.card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 45%,var(--border));box-shadow:0 20px 50px rgba(0,0,0,.28)}
-.card:hover::before{opacity:1}
-.card-icon{font-size:1.9rem;margin-bottom:1rem;display:block}
-.card h3{font-family:var(--font-display);font-size:1.18rem;margin-bottom:.55rem;letter-spacing:-.01em}
-.card p{color:var(--muted);font-size:.95rem}
-.card .tag{
-  display:inline-block;margin-top:1rem;font-family:var(--font-mono);font-size:.72rem;
-  color:var(--accent);background:var(--accent-soft);padding:.3rem .7rem;border-radius:999px;
-}
-.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem}
-.chip{
-  font-family:var(--font-mono);font-size:.74rem;color:var(--muted);
-  border:1px solid var(--border);border-radius:999px;padding:.32rem .7rem;transition:.25s;
-}
-.card:hover .chip{color:var(--text)}
-.card:hover .chip:hover{border-color:var(--accent);color:var(--accent)}
-.card.teal::before{background:linear-gradient(90deg,var(--accent-2),transparent 80%)}
-.card.purple::before{background:linear-gradient(90deg,#a78bfa,transparent 80%)}
-.card.green::before{background:linear-gradient(90deg,#3fb950,transparent 80%)}
-.card.rose::before{background:linear-gradient(90deg,#fb7185,transparent 80%)}
+/* sections */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.sec-head p{color:var(--mute);max-width:30em;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--ink)}
+.card svg{width:56px;height:56px}
+.card p{color:var(--mute);margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font:500 13px var(--mono);padding:3px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
 
-/* ============ TIMELINE ============ */
-.timeline{position:relative;max-width:760px;margin-left:.4rem;padding-left:2.4rem;border-left:1px solid var(--border)}
-.t-item{position:relative;padding-bottom:2.8rem}
-.t-item:last-child{padding-bottom:.5rem}
-.t-dot{
-  position:absolute;left:calc(-2.4rem - 6px);top:5px;width:12px;height:12px;border-radius:50%;
-  background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft);
-}
-.t-date{font-family:var(--font-mono);font-size:.8rem;color:var(--accent);margin-bottom:.45rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
-.now-badge{
-  display:inline-flex;align-items:center;gap:.45rem;color:#3fb950;font-size:.72rem;
-  border:1px solid rgba(63,185,80,.35);border-radius:999px;padding:.15rem .6rem;
-}
-.now-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#3fb950;animation:pulse 2s infinite}
-.t-item h3{font-family:var(--font-display);font-size:1.25rem;letter-spacing:-.01em}
-.t-company{font-family:var(--font-mono);color:var(--muted);font-size:.88rem;margin:.15rem 0 .6rem}
-.t-item p{color:var(--muted);font-size:.95rem;max-width:38rem}
+.now{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);border-top:2px solid var(--ink);padding-top:28px}
+@media(max-width:860px){.now{grid-template-columns:minmax(0,1fr)}}
+.now ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.now li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:18px}
+.now li::before{content:"→";color:var(--sig);font-weight:700}
+.stamp{font:13px var(--mono);color:var(--mute);margin-top:8px}
 
-/* education & toolkit */
-.edu-card{display:flex;gap:1.1rem;align-items:flex-start}
-.edu-card .card-icon{margin:0;font-size:1.6rem}
-.edu-card .deg{font-family:var(--font-mono);font-size:.74rem;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
-.edu-card h3{margin:.25rem 0 .2rem;font-size:1.05rem}
-.edu-card p{font-size:.9rem}
-.toolkit{margin-top:2.6rem}
-.toolkit h3{font-family:var(--font-display);font-size:1.05rem;margin-bottom:1rem}
-.tool-row{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.2rem}
-.tool-label{font-family:var(--font-mono);font-size:.74rem;color:var(--faint);width:100%;letter-spacing:.1em;text-transform:uppercase;margin-bottom:-.2rem}
-.toolkit .chip{font-size:.8rem;padding:.45rem .95rem}
+.life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.life{grid-template-columns:minmax(0,1fr)}}
+.life figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.life svg{display:block;width:100%;height:auto;background:var(--tape)}
+.life .ph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.me{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--tape);margin-bottom:18px}
+.life figcaption{padding:18px 20px 22px}
+.life figcaption p{color:var(--mute);margin:6px 0 0}
 
-/* ============ CONTACT ============ */
-.contact-card{
-  text-align:center;padding:clamp(2.5rem,6vw,4.5rem) 1.5rem;
-  border:1px solid var(--border);border-radius:26px;background:var(--card);position:relative;overflow:hidden;
-}
-.contact-card::before{
-  content:"";position:absolute;inset:-40%;z-index:0;pointer-events:none;
-  background:radial-gradient(circle at 50% 0%,var(--accent-soft),transparent 55%);
-}
-.contact-card>*{position:relative;z-index:1}
-.contact-card h2{font-family:var(--font-display);font-size:clamp(1.9rem,4.5vw,3rem);letter-spacing:-.02em;margin-bottom:.9rem}
-.contact-card>p{color:var(--muted);max-width:32rem;margin:0 auto 2.2rem}
-.email-row{display:flex;justify-content:center;align-items:stretch;gap:.7rem;flex-wrap:wrap}
-#copyEmail{
-  border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:12px;
-  width:52px;cursor:pointer;font-size:1.05rem;transition:.25s;
-}
-#copyEmail:hover{border-color:var(--accent);color:var(--accent)}
-#copyEmail.done{color:#3fb950;border-color:rgba(63,185,80,.5)}
+/* timeline */
+.tl{position:relative;margin:8px 0 34px}
+.years{display:flex;justify-content:space-between;font:12.5px var(--mono);color:var(--mute);margin-bottom:8px}
+.track{position:relative;height:56px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg{position:absolute;top:8px;bottom:8px;border-radius:8px;display:flex;align-items:center;padding:0 12px;font:600 14px var(--head);white-space:nowrap;overflow:hidden;cursor:pointer;border:0;color:inherit}
+.seg.a{background:color-mix(in srgb,var(--sig) 22%,var(--panel))}
+.seg.b{background:color-mix(in srgb,var(--sig) 42%,var(--panel))}
+.seg.c{background:var(--tape);color:var(--tape-ink)}
+.jobs{display:grid;gap:0}
+.job{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+@media(max-width:640px){.job{grid-template-columns:minmax(0,1fr);gap:4px}}
+.job time{font:14px var(--mono);color:var(--mute)}
+.job p{color:var(--mute);margin:6px 0 0}
+.job ul{margin:10px 0 0;padding-left:1.1em;color:var(--mute)}.job li{margin:4px 0}.job li::marker{color:var(--sig)}
+.job.hl{background:linear-gradient(90deg,color-mix(in srgb,var(--tape) 30%,transparent),transparent 70%)}
+.extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+@media(max-width:760px){.extra{grid-template-columns:minmax(0,1fr)}}
+.extra div{border-top:2px solid var(--ink);padding-top:14px}
+.extra p{color:var(--mute);margin:6px 0 0}
 
-/* ============ FOOTER ============ */
-footer{border-top:1px solid var(--border);padding:2.2rem 0 2.6rem;margin-top:40px}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-.foot p{font-family:var(--font-mono);font-size:.8rem;color:var(--faint)}
-.foot .slogan{color:var(--muted)}
-.foot .slogan i{color:var(--accent);font-style:normal}
-#toTop{
-  font-family:var(--font-mono);font-size:.8rem;color:var(--muted);text-decoration:none;
-  border:1px solid var(--border);border-radius:999px;padding:.45rem 1rem;transition:.25s;background:var(--surface);
-}
-#toTop:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-3px)}
+/* contact */
+.contact{background:var(--tape);color:var(--tape-ink)}
+.contact h2{font-size:clamp(38px,6vw,72px);max-width:14em;letter-spacing:-.04em;margin-bottom:20px}
+.contact p{font-size:20px;max-width:30em}
+.contact .btn{border-color:var(--tape-ink);color:var(--tape-ink)}
+.contact .btn.primary{background:var(--tape-ink);color:var(--tape)}
+footer{background:var(--term);color:#9aa0a5;font:14px var(--mono)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:26px}
+footer a{color:var(--tape)}
 
-/* ============ REVEAL ============ */
-html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-html.js .reveal.visible{opacity:1;transform:none}
-.grid-3>.reveal:nth-child(2),.grid-2>.reveal:nth-child(2){transition-delay:.1s}
-.grid-3>.reveal:nth-child(3){transition-delay:.2s}
-.stats>.stat:nth-child(2){transition-delay:.08s}
-.stats>.stat:nth-child(3){transition-delay:.16s}
-.stats>.stat:nth-child(4){transition-delay:.24s}
-
-/* ============ RESPONSIVE ============ */
-@media(max-width:900px){
-  .hero-grid{grid-template-columns:1fr;gap:2.5rem}
-  .grid-3{grid-template-columns:1fr}
-  .grid-2{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .stat:nth-child(3){border-left:none}
-  .stat{border-top:1px solid var(--border)}
-  .stat:nth-child(-n+2){border-top:none}
-  section{padding:80px 0}
-}
-@media(max-width:560px){
-  .nav-links{gap:1rem;font-size:.85rem}
-  .logo{font-size:.9rem}
-  .stats{grid-template-columns:1fr 1fr}
-  .term-body{font-size:.78rem}
-}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  html{scroll-behavior:auto}
-  .marquee-track{animation:none}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
-<body id="top">
-
-<canvas id="bg" aria-hidden="true"></canvas>
-<div id="progress" aria-hidden="true"></div>
-
-<nav>
-  <a class="logo" href="#top">jorge<span class="accent">.</span>perez<span class="cursor">_</span></a>
-  <div class="nav-links">
-    <a href="#work">Work</a>
-    <a href="#life">Life</a>
-    <a href="#career">Career</a>
-    <a href="#contact">Contact</a>
-  </div>
-  <button id="themeToggle" aria-label="Toggle color theme">☀️</button>
-</nav>
-
-<!-- ============ HERO ============ -->
-<header class="hero">
-  <div class="container hero-grid">
-    <div>
-      <div class="eyebrow">Robots · Agents · The great outdoors</div>
-      <h1>Hey, I'm <span class="grad">Jorge&nbsp;Pérez</span><span class="accent">.</span></h1>
-      <p class="lede">
-        I design and build the systems that move warehouses — <strong>AMRs, RFID, RTLS</strong> —
-        and wire AI agents into software that actually runs.
-        Seven years of QA automation taught me to <strong>trust nothing until it's tested</strong>.
-      </p>
-      <div class="badges">
-        <span class="badge"><span class="dot-live"></span> open to interesting problems</span>
-        <span class="badge">📍 Guadalajara, MX</span>
-        <span class="badge">🏭 Gemetytec</span>
-      </div>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#contact">Get in touch →</a>
-        <a class="btn btn-ghost" href="#career">See my path</a>
-      </div>
-    </div>
-
-    <div class="terminal reveal" aria-label="Terminal showing a playful self-introduction">
-      <div class="term-bar">
-        <span class="wdot r"></span><span class="wdot y"></span><span class="wdot g"></span>
-        <span class="term-title">jorge@guadalajara: ~/portfolio</span>
-      </div>
-      <div class="term-body" id="termBody">
-        <div class="term-line"><span class="prompt">➜ ~</span> whoami</div>
-        <div class="term-out">jorge.perez — technology solutions manager</div>
-        <div class="term-line"><span class="prompt">➜ ~</span> ls ~/solutions</div>
-        <div class="term-out">amrs/  rfid/  rtls/  ai-agents/</div>
-        <div class="term-line"><span class="prompt">➜ ~</span> time inventory --rfid</div>
-        <div class="term-out">days → hours ✓</div>
-        <div class="term-line"><span class="prompt">➜ ~</span> ./deploy --agents</div>
-        <div class="term-out">wiring AI into systems that actually run</div>
-      </div>
-    </div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Jorge Pérez, back to top">jorge@<b>pérez</b>:~$<span class="cursor" aria-hidden="true"></span></a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#now" class="hide-s">Now</a>
+      <a href="#life" class="hide-s">Life</a>
+      <a href="#career">Career</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
 </header>
 
-<!-- ============ MARQUEE ============ -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span><i>✦</i>RFID</span><span><i>✦</i>RTLS</span><span><i>✦</i>AMR</span><span><i>✦</i>AI AGENTS</span>
-    <span><i>✦</i>N8N</span><span><i>✦</i>RAG</span><span><i>✦</i>MCP</span><span><i>✦</i>SYSTEMS INTEGRATION</span>
-    <span><i>✦</i>PYTHON</span><span><i>✦</i>JAVASCRIPT</span><span><i>✦</i>SUPABASE VECTORS</span>
-    <span><i>✦</i>CAMPING</span><span><i>✦</i>STEAM DECK</span><span><i>✦</i>ZERO CLIPBOARDS</span>
-    <span><i>✦</i>RFID</span><span><i>✦</i>RTLS</span><span><i>✦</i>AMR</span><span><i>✦</i>AI AGENTS</span>
-    <span><i>✦</i>N8N</span><span><i>✦</i>RAG</span><span><i>✦</i>MCP</span><span><i>✦</i>SYSTEMS INTEGRATION</span>
-    <span><i>✦</i>PYTHON</span><span><i>✦</i>JAVASCRIPT</span><span><i>✦</i>SUPABASE VECTORS</span>
-    <span><i>✦</i>CAMPING</span><span><i>✦</i>STEAM DECK</span><span><i>✦</i>ZERO CLIPBOARDS</span>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <img id="me" class="me" alt="Jorge Pérez" hidden>
+      <h1>Hey, I'm <span>Jorge Pérez.</span></h1>
+      <p class="lead">I design and build the systems that move warehouses (AMRs, RFID, RTLS) and wire AI agents into software that actually runs.</p>
+      <p class="quote">Seven years of QA automation taught me to trust nothing until it's tested.</p>
+      <ul class="badges">
+        <li><i class="dot" aria-hidden="true"></i>Open to interesting problems</li>
+        <li>Guadalajara, MX</li>
+        <li>Gemetytec</li>
+      </ul>
+      <div class="ctas">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn" href="#career">See my path</a>
+      </div>
+    </div>
+    <div>
+      <div class="floor">
+        <canvas id="floor" role="img" aria-label="Animated top-down warehouse floor: a robot drives the aisles between racks, and RFID tags light up as it passes the gate at the dock."></canvas>
+        <div class="hud" aria-hidden="true">
+          <span>AMR-01 · <b id="st">routing</b></span>
+          <span>tags read <b id="tags">0</b></span>
+        </div>
+      </div>
+      <p class="floor-note">A little warehouse simulation. Tap a rack to scan it.</p>
+    </div>
   </div>
+</section>
+
+<div class="ticker" aria-label="Skills and interests">
+  <div id="tick"></div>
 </div>
 
-<main>
-  <!-- ============ STATS ============ -->
-  <div class="container" style="margin-top:4rem">
+<section class="band dark" id="shell" aria-labelledby="shell-h">
+  <div class="wrap">
+    <div class="termgrid">
+      <div>
+        <h2 id="shell-h">Poke around the shell.</h2>
+        <p style="margin-top:18px">Everything on this page is also a command. Type <b style="color:var(--tape)">help</b>, or tap one below.</p>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="term" id="term">
+        <div class="bar"><i></i><i></i><i></i><small>jorge@perez: ~ (zsh)</small></div>
+        <div class="out" id="out" aria-live="polite"></div>
+        <form class="inrow" id="tform" autocomplete="off">
+          <label for="cmd">~ $</label>
+          <input id="cmd" spellcheck="false" autocapitalize="off" aria-label="Type a command, for example help">
+        </form>
+      </div>
+    </div>
     <div class="stats">
-      <div class="stat reveal"><div class="stat-num">d → h</div><div class="stat-label">inventory counts, via RFID</div></div>
-      <div class="stat reveal"><div class="stat-num">9+</div><div class="stat-label">years building &amp; automating software</div></div>
-      <div class="stat reveal"><div class="stat-num">6+</div><div class="stat-label">coding languages</div></div>
-      <div class="stat reveal"><div class="stat-num">∞</div><div class="stat-label">to-read pile, always growing</div></div>
+      <div><b>d → h</b><span>inventory counts, via RFID</span></div>
+      <div><b>9+</b><span>years building &amp; automating software</span></div>
+      <div><b>6+</b><span>coding languages</span></div>
+      <div><b>∞</b><span>to-read pile, always growing</span></div>
     </div>
   </div>
+</section>
 
-  <!-- ============ WORK ============ -->
-  <section id="work">
-    <div class="container">
-      <div class="sec-head reveal"><span class="sec-num">01</span><h2>What keeps me busy</h2><span class="sec-line"></span></div>
-      <p class="sec-sub reveal">Three things I'm pretty into right now.</p>
-      <div class="grid-3">
-        <article class="card reveal">
-          <span class="card-icon">🤖</span>
-          <h3>Robots &amp; RFID</h3>
-          <p>As Technology Solutions Manager at Gemetytec, I design and build RFID, RTLS and AMR setups for supply chain and logistics. One favorite result: cutting inventory counts from days to hours using RFID.</p>
-          <span class="tag">Gemetytec · since 2025</span>
-        </article>
-        <article class="card teal reveal">
-          <span class="card-icon">⚡</span>
-          <h3>AI agents &amp; workflows</h3>
-          <p>I'm deep into agentic coding and automation. I like wiring models into things that actually run — not just demos.</p>
-          <div class="chips">
-            <span class="chip">n8n</span><span class="chip">ElevenLabs</span><span class="chip">RAG</span>
-            <span class="chip">Supabase vectors</span><span class="chip">MCP</span><span class="chip">Context engineering</span>
-          </div>
-        </article>
-        <article class="card purple reveal">
-          <span class="card-icon">🛡️</span>
-          <h3>Rigor by default</h3>
-          <p>Seven years of QA automation left a mark: I test early, verify everything, and read the logs nobody else does. It's why my AMR pilots and agent workflows ship with guardrails.</p>
-          <div class="chips">
-            <span class="chip">test-first</span><span class="chip">pilot → rollout</span><span class="chip">guardrails</span>
-            <span class="chip">Selenium</span><span class="chip">Appium</span>
-          </div>
-        </article>
-      </div>
+<section class="band" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="work-h">What keeps me busy.</h2>
+      <p>Three things I'm pretty into right now.</p>
     </div>
-  </section>
-
-  <!-- ============ LIFE ============ -->
-  <section id="life">
-    <div class="container">
-      <div class="sec-head reveal"><span class="sec-num">02</span><h2>Off the clock</h2><span class="sec-line"></span></div>
-      <p class="sec-sub reveal">Where the real personality lives.</p>
-      <div class="grid-3">
-        <article class="card green reveal">
-          <span class="card-icon">🏕️</span>
-          <h3>Camping &amp; nature</h3>
-          <p>Tent, trees and zero notifications. My best debugging happens by a fire.</p>
-        </article>
-        <article class="card rose reveal">
-          <span class="card-icon">🎮</span>
-          <h3>Steam Deck</h3>
-          <p>Emulator games on the couch. Save states are the closest thing we have to ctrl+z for life.</p>
-        </article>
-        <article class="card teal reveal">
-          <span class="card-icon">📚</span>
-          <h3>Books</h3>
-          <p>Always reading something. The to-read pile only goes one direction.</p>
-        </article>
-      </div>
+    <div class="cards">
+      <article class="card reveal">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="14" width="40" height="30" rx="6" fill="var(--tape)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="20" cy="29" r="4" fill="var(--ink)"/><circle cx="36" cy="29" r="4" fill="var(--ink)"/><path d="M28 14V7M22 7h12" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><path d="M14 48h6M36 48h6" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Robots &amp; RFID</h3>
+        <p>As Technology Solutions Manager at Gemetytec, I design and build RFID, RTLS and AMR setups for supply chain and logistics. One favorite result: cutting inventory counts from days to hours using RFID.</p>
+        <div class="tags"><span>AMR</span><span>RFID</span><span>RTLS</span><span>supply chain</span></div>
+      </article>
+      <article class="card reveal">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M14 16L28 28 42 16M28 28v16" stroke="var(--ink)" stroke-width="2.5"/><circle cx="14" cy="14" r="7" fill="var(--sig)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="42" cy="14" r="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="28" cy="28" r="7" fill="var(--tape)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="28" cy="46" r="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/></svg>
+        <h3>AI agents &amp; workflows</h3>
+        <p>I'm deep into agentic coding and automation. I like wiring models into things that actually run, not just demos.</p>
+        <div class="tags"><span>n8n</span><span>ElevenLabs</span><span>RAG</span><span>Supabase vectors</span><span>MCP</span><span>Context engineering</span></div>
+      </article>
+      <article class="card reveal">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 6l18 7v13c0 12-8 20-18 24C18 46 10 38 10 26V13z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><path d="M19 28l6 6 12-13" stroke="#2bb673" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Rigor by default</h3>
+        <p>Seven years of QA automation left a mark: I test early, verify everything, and read the logs nobody else does. It's why my AMR pilots and agent workflows ship with guardrails.</p>
+        <div class="tags"><span>test-first</span><span>pilot → rollout</span><span>guardrails</span><span>Selenium</span><span>Appium</span><span>Watir</span><span>Postman</span></div>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ CAREER ============ -->
-  <section id="career">
-    <div class="container">
-      <div class="sec-head reveal"><span class="sec-num">03</span><h2>How I got here</h2><span class="sec-line"></span></div>
-      <p class="sec-sub reveal">The short version of the career.</p>
-
-      <div class="timeline">
-        <div class="t-item reveal">
-          <span class="t-dot"></span>
-          <div class="t-date">Aug 2025 — Present <span class="now-badge">current</span></div>
-          <h3>Technology Solutions Manager</h3>
-          <div class="t-company">Gemetytec</div>
-          <p>Moved from testing software to moving things around in the physical world: RFID, RTLS and AMRs.</p>
-        </div>
-        <div class="t-item reveal">
-          <span class="t-dot"></span>
-          <div class="t-date">Apr 2021 — Aug 2025</div>
-          <h3>QA Automation Engineer</h3>
-          <div class="t-company">Wizeline</div>
-          <p>Testing web, mobile and backend for Harley-Davidson and Fox Corp.</p>
-        </div>
-        <div class="t-item reveal">
-          <span class="t-dot"></span>
-          <div class="t-date">Oct 2018 — Apr 2021</div>
-          <h3>QA Automation Lead</h3>
-          <div class="t-company">AMCO</div>
-          <p>Started as a tester, ended up leading a team of 6 and automating a lot of the broken parts.</p>
-        </div>
+<section class="band" id="now" aria-labelledby="now-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="now reveal">
+      <div>
+        <h2 id="now-h">Right now.</h2>
+        <p class="stamp">Last updated December 2026</p>
       </div>
-
-      <div class="grid-2" style="margin-top:3.4rem">
-        <div class="card edu-card reveal">
-          <span class="card-icon">🎓</span>
-          <div>
-            <span class="deg">B.S. · Mechatronics</span>
-            <h3>Tec de Monterrey</h3>
-            <p>Where the robots obsession started.</p>
-          </div>
-        </div>
-        <div class="card edu-card reveal">
-          <span class="card-icon">🎓</span>
-          <div>
-            <span class="deg">Computer &amp; Information Sciences</span>
-            <h3>ITESO</h3>
-            <p>Where the software discipline got serious.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="toolkit reveal">
-        <h3>Toolkit</h3>
-        <div class="tool-row">
-          <span class="tool-label">Code</span>
-          <span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">Java</span><span class="chip">C#</span>
-        </div>
-        <div class="tool-row">
-          <span class="tool-label">Hardware &amp; tracking</span>
-          <span class="chip">RFID</span><span class="chip">RTLS</span><span class="chip">AMR</span><span class="chip">Supply chain systems</span>
-        </div>
-        <div class="tool-row">
-          <span class="tool-label">Human languages</span>
-          <span class="chip">Español — native</span><span class="chip">English — native</span>
-        </div>
-      </div>
+      <ul>
+        <li>Leading technology solutions at Gemetytec in Guadalajara.</li>
+        <li>Running AMR pilots and agent workflows, both with guardrails.</li>
+        <li>Wiring AI agents into everyday tools with n8n, RAG and MCP.</li>
+        <li>Losing a fight with the to-read pile.</li>
+      </ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ CONTACT ============ -->
-  <section id="contact">
-    <div class="container">
-      <div class="sec-head reveal"><span class="sec-num">04</span><h2>Say hello</h2><span class="sec-line"></span></div>
-      <div class="contact-card reveal">
-        <h2>Let's build something that <span class="grad">actually runs</span>.</h2>
-        <p>Robots, agents, quality — or a good camping spot near Guadalajara. My inbox is open.</p>
-        <div class="email-row">
-          <a class="btn btn-primary" href="mailto:contact@jorgeperez.dev">📧 contact@jorgeperez.dev</a>
-          <button id="copyEmail" title="Copy email" aria-label="Copy email address">⧉</button>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/george-perez-a68985140/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        </div>
-      </div>
+<section class="band" id="life" aria-labelledby="life-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="life-h">Off the clock.</h2>
+      <p>Where the real personality lives.</p>
     </div>
-  </section>
+    <div class="life">
+      <figure class="reveal" data-photo="camping">
+        <svg viewBox="0 0 320 180" aria-hidden="true"><path d="M0 140L70 70l50 45 60-75 70 65 70-35v110H0z" fill="#14171a" opacity=".85"/><path d="M118 160l42-70 42 70z" fill="#f7f6f2" stroke="#14171a" stroke-width="3"/><path d="M160 90v70M150 160l10-24 10 24" stroke="#14171a" stroke-width="3" fill="none"/><circle cx="260" cy="38" r="16" fill="#f7f6f2"/><path d="M60 162h20M230 158c6-10 14-10 20 0" stroke="#14171a" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+        <figcaption><h3>Camping &amp; nature</h3><p>Tent, trees and zero notifications. My best debugging happens by a fire.</p></figcaption>
+      </figure>
+      <figure class="reveal" data-photo="deck">
+        <svg viewBox="0 0 320 180" aria-hidden="true"><rect x="40" y="50" width="240" height="96" rx="40" fill="#14171a"/><rect x="104" y="64" width="112" height="68" rx="6" fill="#1f4fff"/><path d="M118 112l18-22 14 14 10-10 22 18" stroke="#ffd21f" stroke-width="4" fill="none" stroke-linejoin="round"/><circle cx="72" cy="82" r="11" fill="#3a4047"/><circle cx="248" cy="82" r="11" fill="#3a4047"/><path d="M66 112h14M73 105v14" stroke="#f7f6f2" stroke-width="4" stroke-linecap="round"/><circle cx="244" cy="108" r="5" fill="#f7f6f2"/><circle cx="256" cy="118" r="5" fill="#f7f6f2"/></svg>
+        <figcaption><h3>Steam Deck</h3><p>Emulator games on the couch. Save states are the closest thing we have to ctrl+z for life.</p></figcaption>
+      </figure>
+      <figure class="reveal" data-photo="books">
+        <svg viewBox="0 0 320 180" aria-hidden="true"><rect x="96" y="128" width="140" height="22" rx="3" fill="#14171a"/><rect x="108" y="106" width="118" height="22" rx="3" fill="#1f4fff"/><rect x="88" y="84" width="128" height="22" rx="3" fill="#f7f6f2" stroke="#14171a" stroke-width="3"/><rect x="104" y="62" width="110" height="22" rx="3" fill="#14171a"/><rect x="96" y="40" width="124" height="22" rx="3" fill="#f7f6f2" stroke="#14171a" stroke-width="3"/><path d="M250 150V60M240 70l10-12 10 12" stroke="#14171a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <figcaption><h3>Books</h3><p>Always reading something. The to-read pile only goes one direction.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="career" aria-labelledby="career-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 id="career-h">How I got here.</h2>
+      <p>The short version of the career.</p>
+    </div>
+    <div class="tl reveal" aria-hidden="true">
+      <div class="years" id="years"></div>
+      <div class="track" id="track"></div>
+    </div>
+    <div class="jobs" id="jobs"></div>
+    <div class="extra reveal">
+      <div><h3>Education</h3><p>Computer &amp; Information Sciences, ITESO, 2014–2019: where the software discipline got serious. Mechatronics, Tec de Monterrey, 2012–2014: where the robots obsession started.</p></div>
+      <div><h3>Toolkit</h3><p>Python, JavaScript, Java, C#. Selenium, Appium, Watir, Postman. RFID, RTLS, AMR and supply chain systems. Solution architecture, Agile and CI/CD.</p></div>
+      <div><h3>Languages</h3><p>Español, native. English, native.</p></div>
+    </div>
+    <p class="reveal" style="margin-top:28px"><a class="btn" href="Jorge-Perez-CV.pdf" rel="noopener">Download my CV (PDF)</a></p>
+  </div>
+</section>
+
+<section class="band contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Let's build something that actually runs.</h2>
+    <p>Robots, agents, quality, or a good camping spot near Guadalajara. My inbox is open.</p>
+    <div class="ctas" style="margin-top:28px">
+      <a class="btn primary" id="mail" href="#contact" hidden>contact@jorgeperez.dev</a>
+      <a class="btn primary" href="https://www.linkedin.com/in/george-perez-a68985140/" rel="noopener">LinkedIn</a>
+      <a class="btn" href="Jorge-Perez-CV.pdf" rel="noopener">Download CV (PDF)</a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div class="container foot">
-    <p>© <span id="year">2026</span> Jorge Pérez — Guadalajara, MX</p>
-    <p class="slogan">Make it move<i>.</i> Make it count<i>.</i></p>
-    <a href="#top" id="toTop">↑ back to top</a>
+  <div class="wrap">
+    <span>© 2026 Jorge Pérez · Guadalajara, MX<br><small>Portrait: VARTECH 2025, photo by bluestarthinkglobal on Flickr</small></span>
+    <span>Make it move. Make it count. <a href="#top">Back to top ↑</a></span>
   </div>
 </footer>
 
 <script>
-(function(){
-  const root = document.documentElement;
-  root.classList.add('js');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+{
+/* ---- Settings: put your public email here to show the Email button ---- */
+const EMAIL = "contact@jorgeperez.dev";
+/* Photos: drop files in img/ and put their names here. Empty keeps the drawing. */
+const PHOTOS = {portrait:"portrait.jpg", camping:"outdoors.jpg", deck:"steamdeck.jpg", books:"books.jpg"};
+const LINKEDIN = "https://www.linkedin.com/in/george-perez-a68985140/";
 
-  /* ---------- theme ---------- */
-  const toggle = document.getElementById('themeToggle');
-  const saved = localStorage.getItem('jp-theme');
-  if (saved) root.dataset.theme = saved;
-  const setIcon = () => { toggle.textContent = root.dataset.theme === 'dark' ? '☀️' : '🌙'; };
-  setIcon();
-  toggle.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('jp-theme', root.dataset.theme);
-    setIcon();
-    if (reduced) drawStatic();
-  });
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- scroll progress ---------- */
-  const bar = document.getElementById('progress');
-  const onScroll = () => {
-    const h = document.documentElement;
-    const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
-    bar.style.width = (p * 100) + '%';
-  };
-  document.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+if (PHOTOS.portrait) { const p = $("me"); p.src = "img/" + PHOTOS.portrait; p.hidden = false; }
+document.querySelectorAll("[data-photo]").forEach(f => { const n = PHOTOS[f.dataset.photo]; if (n) { const img = new Image(); img.src = "img/" + n; img.alt = f.querySelector("h3").textContent; img.loading = "lazy"; img.className = "ph"; f.querySelector("svg").replaceWith(img); } });
+if (EMAIL) { const m = $("mail"); m.href = "mailto:" + EMAIL; m.hidden = false; }
 
-  /* ---------- reveal on scroll ---------- */
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+/* ---- ticker ---- */
+const skills = ["RFID","RTLS","AMR","AI agents","n8n","RAG","MCP","Systems integration","Python","JavaScript","Supabase vectors","Camping","Steam Deck","Zero clipboards"];
+const t = skills.map(s => `<span>${s}</span>`).join("");
+$("tick").innerHTML = t + t;
+
+/* ---- career ---- */
+const jobs = [
+  {k:"c", role:"Technology Solutions Manager", org:"Gemetytec", from:2025.58, to:null, when:"Aug 2025 – now", text:"Moved from testing software to moving things around in the physical world: RFID, RTLS and AMRs.",
+   pts:["Lead the design and delivery of technology solutions for supply chain and logistics clients.","Implement RFID, RTLS and AMR technology for inventory visibility, asset tracking and operational efficiency.","Own requirements, solution architecture, vendor coordination and execution, from discovery through deployment."]},
+  {k:"b", role:"Lead QA Automation Engineer", org:"Wizeline", from:2021.25, to:2025.58, when:"Apr 2021 – Aug 2025", text:"Led QA automation for web, mobile and backend platforms for Harley-Davidson (2 years) and Fox Corp (1.5 years).",
+   pts:["Automation that improved test coverage, reliability and release speed.","Defined testing strategies and CI/CD integrations in Agile teams."]},
+  {k:"a", role:"QA Automation Lead", org:"AMCO", from:2018.75, to:2021.25, when:"Oct 2018 – Apr 2021", text:"Started as a QA tester, ended up leading a team of 6 and automating a lot of the broken parts.",
+   pts:["Coordinated automation initiatives across the team.","Cut manual testing effort while catching more defects."]}
+];
+const Y0 = 2018.5, Y1 = 2027;
+const pct = y => ((y - Y0) / (Y1 - Y0) * 100).toFixed(2);
+$("years").innerHTML = [2019,2020,2021,2022,2023,2024,2025,2026].map(y => `<span>${y}</span>`).join("");
+$("track").innerHTML = jobs.map((j,i) => `<button class="seg ${j.k}" tabindex="-1" data-i="${i}" style="left:${pct(j.from)}%;width:calc(${pct(j.to ?? 2026.99) - pct(j.from)}% - 4px)">${j.org}</button>`).join("");
+$("jobs").innerHTML = jobs.map((j,i) => `<article class="job reveal" id="job${i}"><time>${j.when}</time><div><h3>${j.role} · ${j.org}</h3><p>${j.text}</p><ul>${j.pts.map(x => `<li>${x}</li>`).join("")}</ul></div></article>`).join("");
+$("track").addEventListener("click", e => {
+  const b = e.target.closest(".seg"); if (!b) return;
+  const el = $("job" + b.dataset.i);
+  document.querySelectorAll(".job").forEach(x => x.classList.remove("hl"));
+  el.classList.add("hl"); el.scrollIntoView({block:"center", behavior: reduce ? "auto" : "smooth"});
+});
+
+/* ---- reveal on scroll ---- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ---- warehouse floor ---- */
+const cv = $("floor"), ctx = cv.getContext("2d");
+let W = 0, H = 0, dpr = 1, col = {};
+const readColors = () => {
+  const s = getComputedStyle(document.documentElement);
+  col = {bg:s.getPropertyValue("--panel").trim(), line:s.getPropertyValue("--line").trim(), ink:s.getPropertyValue("--ink").trim(), mute:s.getPropertyValue("--mute").trim(), tape:"#ffd21f", sig:s.getPropertyValue("--sig").trim()};
+};
+const size = () => {
+  const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
+  W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0); readColors(); if (reduce) draw(0);
+};
+const ro = new ResizeObserver(size); ro.observe(cv);
+const mo = new MutationObserver(() => { readColors(); if (reduce) draw(0); });
+mo.observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); if (reduce) draw(0); });
+
+const racks = [0.07,0.31,0.55,0.79].map((x,i) => ({x, y:0.16, w:0.14, h:0.52, name:"Rack " + "ABCD"[i], bays:Array.from({length:12}, () => 0)}));
+const route = [[0.04,0.86],[0.74,0.86],[0.74,0.07],[0.27,0.07],[0.27,0.42],[0.27,0.86],[0.04,0.86]];
+const stops = {0:{t:1.4,s:"loading"}, 4:{t:1.2,s:"picking"}, 2:{t:0.6,s:"turning"}};
+const gate = {x:0.48, y:0.86};
+const bot = {seg:0, p:0, x:route[0][0], y:route[0][1], a:0, wait:0, status:"routing", boost:0, spin:0};
+const pings = [];
+let tags = 0, last = 0, passed = false;
+const tagEl = $("tags"), stEl = $("st");
+const addTags = n => { tags += n; tagEl.textContent = tags.toLocaleString("en-US"); };
+const setStatus = s => { if (bot.status !== s) { bot.status = s; stEl.textContent = s; } };
+
+const step = dt => {
+  if (bot.spin > 0) { bot.spin -= dt; bot.a += dt * 12; return; }
+  if (bot.wait > 0) { bot.wait -= dt; if (bot.wait <= 0) setStatus("routing"); return; }
+  const [ax,ay] = route[bot.seg], [bx,by] = route[(bot.seg + 1) % route.length];
+  const len = Math.hypot((bx-ax)*W, (by-ay)*H) || 1;
+  const speed = (bot.boost > 0 ? 260 : 120);
+  bot.boost = Math.max(0, bot.boost - dt);
+  bot.p += speed * dt / len;
+  const target = Math.atan2((by-ay)*H, (bx-ax)*W);
+  let d = target - bot.a; d = Math.atan2(Math.sin(d), Math.cos(d)); bot.a += d * Math.min(1, dt * 8);
+  if (bot.p >= 1) {
+    bot.p = 0; bot.seg = (bot.seg + 1) % (route.length - 1);
+    if (bot.seg === 0) passed = false;
+    const st = stops[bot.seg];
+    if (st) { bot.wait = st.t; setStatus(st.s); if (st.s === "picking") scanRack(racks[0], 0.27, 0.42); }
+  }
+  const [cx,cy] = route[bot.seg], [nx,ny] = route[(bot.seg + 1) % route.length];
+  bot.x = cx + (nx-cx) * bot.p; bot.y = cy + (ny-cy) * bot.p;
+  if (!passed && bot.seg === 0 && bot.x >= gate.x) { passed = true; pings.push({x:gate.x, y:gate.y, t:0, big:1}); addTags(24 + Math.floor(Math.random()*40)); setStatus("RFID gate"); setTimeout(() => setStatus("routing"), 900); }
+};
+
+const scanRack = (r, px, py) => {
+  pings.push({x:px ?? r.x + r.w/2, y:py ?? r.y + r.h/2, t:0, big:0});
+  r.bays = r.bays.map(() => Math.random() * 1.2 + 0.4);
+  addTags(12);
+};
+
+const rr = (x,y,w,h,r) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x,y,w,h,r); else ctx.rect(x,y,w,h); };
+
+const draw = dt => {
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = col.bg; ctx.fillRect(0,0,W,H);
+  // grid
+  ctx.strokeStyle = col.line; ctx.lineWidth = 1; ctx.globalAlpha = .5;
+  for (let x = 0; x < W; x += 28) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 28) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+  // lanes (floor tape)
+  ctx.strokeStyle = col.tape; ctx.lineWidth = Math.max(3, W/180); ctx.setLineDash([14,10]);
+  ctx.beginPath(); route.forEach(([x,y],i) => i ? ctx.lineTo(x*W,y*H) : ctx.moveTo(x*W,y*H)); ctx.stroke();
+  ctx.setLineDash([]);
+  // dock
+  ctx.fillStyle = col.tape; ctx.globalAlpha = .25; ctx.fillRect(0, .78*H, .14*W, .22*H); ctx.globalAlpha = 1;
+  // stripes on dock edge
+  ctx.save(); ctx.beginPath(); ctx.rect(0,.76*H,.14*W,.02*H); ctx.clip();
+  for (let x = -20; x < .14*W; x += 12) { ctx.fillStyle = col.ink; ctx.beginPath(); ctx.moveTo(x,.76*H); ctx.lineTo(x+6,.76*H); ctx.lineTo(x+6+.02*H,.78*H); ctx.lineTo(x+.02*H,.78*H); ctx.fill(); }
+  ctx.restore();
+  // racks
+  racks.forEach(r => {
+    const x = r.x*W, y = r.y*H, w = r.w*W, h = r.h*H;
+    ctx.fillStyle = col.ink; rr(x,y,w,h,6); ctx.fill();
+    const rows = 6, cols = 2, gx = 4, bw = (w - gx*3)/cols, bh = (h - gx*(rows+1))/rows;
+    r.bays.forEach((v,i) => {
+      const cx = x + gx + (i%cols)*(bw+gx), cy = y + gx + Math.floor(i/cols)*(bh+gx);
+      ctx.fillStyle = col.bg; ctx.globalAlpha = .9; ctx.fillRect(cx,cy,bw,bh); ctx.globalAlpha = 1;
+      if (v > 0) { ctx.fillStyle = col.sig; ctx.globalAlpha = Math.min(1,v); ctx.fillRect(cx,cy,bw,bh); ctx.globalAlpha = 1; r.bays[i] = Math.max(0, v - dt*0.9); }
     });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  /* ---------- active nav link ---------- */
-  const links = document.querySelectorAll('.nav-links a');
-  const io2 = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
-      }
-    });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  document.querySelectorAll('section[id]').forEach(s => io2.observe(s));
-
-  /* ---------- copy email ---------- */
-  const copyBtn = document.getElementById('copyEmail');
-  copyBtn.addEventListener('click', async () => {
-    const email = 'contact@jorgeperez.dev';
-    try { await navigator.clipboard.writeText(email); }
-    catch (e) {
-      const t = document.createElement('textarea');
-      t.value = email; document.body.appendChild(t); t.select();
-      document.execCommand('copy'); t.remove();
-    }
-    copyBtn.textContent = '✓';
-    copyBtn.classList.add('done');
-    setTimeout(() => { copyBtn.textContent = '⧉'; copyBtn.classList.remove('done'); }, 1800);
+    ctx.fillStyle = col.ink; ctx.font = `600 ${Math.max(11, W/52)}px "JetBrains Mono", monospace`;
+    ctx.fillText(r.name, x, y - 8);
   });
-
-  /* ---------- footer year ---------- */
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  /* ---------- particle canvas ---------- */
-  const canvas = document.getElementById('bg');
-  const ctx = canvas.getContext('2d');
-  let pts = [], W = 0, H = 0, raf = null;
-  const mouse = { x: -9999, y: -9999 };
-  const palette = () => root.dataset.theme === 'dark' ? '245,165,36' : '146,64,14';
-
-  function resize() {
-    W = canvas.width = innerWidth;
-    H = canvas.height = innerHeight;
-    const n = Math.min(90, Math.floor(W * H / 20000));
-    pts = Array.from({ length: n }, () => ({
-      x: Math.random() * W, y: Math.random() * H,
-      vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
-      r: Math.random() * 1.6 + .6
-    }));
-  }
-  function frame() {
-    ctx.clearRect(0, 0, W, H);
-    const c = palette();
-    for (const p of pts) {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > W) p.vx *= -1;
-      if (p.y < 0 || p.y > H) p.vy *= -1;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(' + c + ',.5)'; ctx.fill();
+  // gate
+  const gx = gate.x*W, gy = gate.y*H, gh = .09*H;
+  ctx.fillStyle = col.sig; rr(gx-5, gy-gh-4, 10, gh*.7, 3); ctx.fill(); rr(gx-5, gy+gh*.35, 10, gh*.7, 3); ctx.fill();
+  ctx.fillStyle = col.mute; ctx.font = `500 ${Math.max(11, W/58)}px "JetBrains Mono", monospace`;
+  ctx.fillText("RFID gate", gx + 10, gy - gh*.55);
+  ctx.fillText("Dock 1", 8, .97*H - 26);
+  // random ambient tag blinks
+  if (!reduce && Math.random() < dt * 1.6) { const r = racks[Math.floor(Math.random()*4)]; r.bays[Math.floor(Math.random()*12)] = 1; }
+  // pings
+  for (let i = pings.length - 1; i >= 0; i--) {
+    const p = pings[i]; p.t += dt;
+    const max = p.big ? 3 : 2;
+    for (let k = 0; k < 3; k++) {
+      const tt = p.t - k*0.25; if (tt <= 0 || tt > 1.2) continue;
+      ctx.strokeStyle = col.sig; ctx.globalAlpha = 1 - tt/1.2; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(p.x*W, p.y*H, tt * W/12 * max/2 + 6, 0, Math.PI*2); ctx.stroke();
     }
-    for (let i = 0; i < pts.length; i++) {
-      for (let j = i + 1; j < pts.length; j++) {
-        const a = pts[i], b = pts[j];
-        const d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < 130) {
-          ctx.strokeStyle = 'rgba(' + c + ',' + ((1 - d / 130) * .13) + ')';
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        }
-      }
-      const dm = Math.hypot(pts[i].x - mouse.x, pts[i].y - mouse.y);
-      if (dm < 170) {
-        ctx.strokeStyle = 'rgba(' + c + ',' + ((1 - dm / 170) * .25) + ')';
-        ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
-      }
-    }
-    raf = requestAnimationFrame(frame);
+    ctx.globalAlpha = 1;
+    if (p.t > 1.8) pings.splice(i,1);
   }
-  function drawStatic() {
-    ctx.clearRect(0, 0, W, H);
-    const c = palette();
-    for (const p of pts) {
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(' + c + ',.35)'; ctx.fill();
-    }
-  }
-  function initCanvas() {
-    resize();
-    if (reduced) drawStatic();
-    else if (raf === null) raf = requestAnimationFrame(frame);
-  }
-  addEventListener('resize', initCanvas);
-  addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-  document.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
-  initCanvas();
+  // robot
+  const s = Math.max(26, W/17);
+  ctx.save(); ctx.translate(bot.x*W, bot.y*H); ctx.rotate(bot.a);
+  // lidar cone
+  ctx.fillStyle = col.sig; ctx.globalAlpha = .12;
+  ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,s*2.2,-.5,.5); ctx.fill(); ctx.globalAlpha = 1;
+  ctx.fillStyle = "#ffd21f"; ctx.strokeStyle = "#14171a"; ctx.lineWidth = 2.5;
+  rr(-s/2,-s/2.6,s,s/1.3,6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#14171a"; rr(s/2-6,-s/5,4,s/2.5,2); ctx.fill();
+  ctx.beginPath(); ctx.arc(-s/6,0,s/7,0,Math.PI*2); ctx.fill();
+  if (bot.status === "picking" || bot.seg >= 4 || bot.seg === 0) { ctx.fillStyle = col.sig; rr(-s/2+5,-s/2.6+5,s/3.2,s/1.3-10,3); ctx.fill(); }
+  ctx.restore();
+  ctx.fillStyle = col.ink; ctx.font = `600 ${Math.max(11, W/58)}px "JetBrains Mono", monospace`;
+  ctx.fillText("AMR-01", bot.x*W - s/2, bot.y*H - s/1.4);
+};
 
-  /* ---------- terminal typing ---------- */
-  const term = document.getElementById('termBody');
-  if (term && !reduced) {
-    const script = [
-      ['whoami', 'jorge.perez — technology solutions manager'],
-      ['ls ~/solutions', 'amrs/  rfid/  rtls/  ai-agents/'],
-      ['time inventory --rfid', 'days → hours ✓'],
-      ['./deploy --agents', 'wiring AI into systems that actually run']
-    ];
-    term.innerHTML = '';
-    const wait = ms => new Promise(r => setTimeout(r, ms));
-    (async function run() {
-      for (;;) {
-        term.innerHTML = '';
-        for (const [cmd, out] of script) {
-          const line = document.createElement('div');
-          line.className = 'term-line';
-          line.innerHTML = '<span class="prompt">➜ ~</span> <span class="cmd"></span><span class="tcursor"></span>';
-          term.appendChild(line);
-          const span = line.querySelector('.cmd');
-          for (const ch of cmd) { span.textContent += ch; await wait(26 + Math.random() * 42); }
-          line.querySelector('.tcursor').remove();
-          await wait(220);
-          const o = document.createElement('div');
-          o.className = 'term-out'; o.textContent = out;
-          term.appendChild(o);
-          await wait(520);
-        }
-        await wait(4200);
-      }
-    })();
-  }
-})();
+const loop = ts => {
+  const dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts;
+  if (W) { step(dt); draw(dt); }
+  requestAnimationFrame(loop);
+};
+if (!reduce) requestAnimationFrame(loop);
+
+cv.addEventListener("click", e => {
+  const r = cv.getBoundingClientRect(), x = (e.clientX - r.left)/W, y = (e.clientY - r.top)/H;
+  const hit = racks.find(k => x >= k.x - .02 && x <= k.x + k.w + .02 && y >= k.y - .03 && y <= k.y + k.h + .03);
+  if (hit) scanRack(hit, x, y); else { pings.push({x, y, t:0, big:0}); }
+  if (reduce) draw(0.5);
+});
+
+/* ---- terminal ---- */
+const out = $("out"), inp = $("cmd");
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const print = html => { out.insertAdjacentHTML("beforeend", html + "\n"); out.scrollTop = out.scrollHeight; };
+const go = id => { document.getElementById(id).scrollIntoView({behavior: reduce ? "auto" : "smooth"}); };
+const C = {
+  help: () => `<span class="c">available commands</span>
+  whoami            who is this guy
+  ls ~/solutions    what I build
+  time inventory --rfid
+  cat work | now | life | career
+  skills            the stack
+  stats             the numbers
+  contact           say hello
+  cv                grab the PDF
+  ./deploy --agents
+  sudo make it move try it
+  clear             clean slate`,
+  whoami: () => `jorge.perez — technology solutions manager @ gemetytec · guadalajara, mx
+<span class="m">builds warehouse systems (amrs, rfid, rtls) and wires ai agents into working software.</span>`,
+  ls: a => !a.length || a[0].includes("solutions") ? `<span class="s">amrs/</span>  <span class="s">rfid/</span>  <span class="s">rtls/</span>  <span class="s">ai-agents/</span>` : `ls: ${esc(a[0])}: no such file or directory`,
+  time: a => a.join(" ").includes("inventory") ? (bot.boost = 4, `scanning racks A–D over RFID...
+days → hours <span class="c">✓</span>`) : `usage: time inventory --rfid`,
+  cat: a => {
+    const f = (a[0] || "").replace(/\.(md|txt)$/,"");
+    const files = {
+      work: () => (go("work"), `<span class="c">robots & rfid</span>   rfid, rtls and amr setups for supply chain (gemetytec, 2025–)
+<span class="c">ai agents</span>       n8n, elevenlabs, rag, supabase vectors, mcp, context engineering
+<span class="c">rigor</span>           test early, verify results. selenium, appium.`),
+      now: () => (go("now"), `leading technology solutions at gemetytec. amr pilots and agent workflows, with guardrails.`),
+      life: () => (go("life"), `camping & nature · steam deck emulators · an infinite to-read pile`),
+      career: () => (go("career"), jobs.map(j => `${j.when.padEnd(20)} ${j.role} @ ${j.org}`).join("\n") + `\n<span class="m">computer & information sciences, iteso (2014–2019) · mechatronics, tec de monterrey (2012–2014)</span>`)
+    };
+    return files[f] ? files[f]() : `cat: ${esc(a[0] || "")}: try work, now, life or career`;
+  },
+  skills: () => skills.slice(0,11).map(s => s.toLowerCase()).join(" · ") + `\n<span class="m">python, javascript, java, c#</span>`,
+  stats: () => `9+  years building & automating software\n6+  coding languages\n∞   to-read pile`,
+  contact: () => (go("contact"), `linkedin  <a href="${LINKEDIN}" rel="noopener">${LINKEDIN.replace("https://www.","")}</a>` + (EMAIL ? `\nemail     <a href="mailto:${EMAIL}">${EMAIL}</a>` : "")),
+  sudo: a => a.join(" ") === "make it move" ? (bot.spin = 0.9, bot.boost = 6, setStatus("full speed"), `<span class="c">[sudo] access granted.</span> AMR-01 doing a victory lap. make it move. make it count.`) : `nice try.`,
+  "./deploy": a => a.join(" ").includes("agents") ? `wiring AI into systems that actually run <span class="c">✓</span>` : `usage: ./deploy --agents`,
+  cv: () => `<a href="Jorge-Perez-CV.pdf" rel="noopener">Jorge-Perez-CV.pdf</a> <span class="m">(opens the PDF)</span>`,
+  camp: () => `     /\\\n    /  \\    guadalajara has good hills.\n   /_/\\_\\   bring a jacket.`,
+  date: () => new Date().toString(),
+  echo: a => esc(a.join(" ")),
+  history: () => hist.map((h,i) => `${String(i+1).padStart(3)}  ${esc(h)}`).join("\n"),
+  exit: () => `you can check out any time you like... but you can never leave. (try "contact")`,
+  clear: () => (out.innerHTML = "", null)
+};
+const hist = []; let hi = 0;
+const run = raw => {
+  const line = raw.trim(); if (!line) return;
+  hist.push(line); hi = hist.length;
+  print(`<span class="p">~ $</span> ${esc(line)}`);
+  const [c, ...a] = line.split(/\s+/);
+  const f = C[c.toLowerCase()];
+  const r = f ? f(a) : `zsh: command not found: ${esc(c)}. type <span class="c">help</span>`;
+  if (r) print(r);
+};
+$("tform").addEventListener("submit", e => { e.preventDefault(); run(inp.value); inp.value = ""; });
+inp.addEventListener("keydown", e => {
+  if (e.key === "ArrowUp" && hi > 0) { hi--; inp.value = hist[hi]; e.preventDefault(); }
+  else if (e.key === "ArrowDown") { hi = Math.min(hist.length, hi + 1); inp.value = hist[hi] || ""; e.preventDefault(); }
+  else if (e.key === "Tab") { const m = Object.keys(C).filter(k => k.startsWith(inp.value)); if (m.length === 1) { inp.value = m[0] + " "; } e.preventDefault(); }
+});
+$("term").addEventListener("click", e => { if (!e.target.closest("a")) inp.focus({preventScroll:true}); });
+const chipCmds = ["help","whoami","ls ~/solutions","time inventory --rfid","skills","sudo make it move"];
+$("chips").innerHTML = chipCmds.map(c => `<button type="button">${c}</button>`).join("");
+$("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) run(b.textContent); });
+
+// boot sequence
+const boot = ["whoami","ls ~/solutions","time inventory --rfid","./deploy --agents"];
+let bi = 0;
+const typeNext = () => {
+  if (bi >= boot.length) { print(`<span class="m">type "help" to see what else is in here.</span>`); return; }
+  const cmd = boot[bi++];
+  if (reduce) { run(cmd); typeNext(); return; }
+  let i = 0; const ghost = document.createElement("span"); out.append(ghost);
+  const tick = () => { ghost.innerHTML = `<span class="p">~ $</span> ${esc(cmd.slice(0, ++i))}`; if (i < cmd.length) setTimeout(tick, 55); else { ghost.remove(); run(cmd); setTimeout(typeNext, 500); } };
+  tick();
+};
+const tio = new IntersectionObserver(es => { if (es[0].isIntersecting) { tio.disconnect(); typeNext(); } }, {threshold:.3});
+tio.observe($("term"));
+}
 </script>
 </body>
 </html>
