@@ -410,9 +410,11 @@ document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 /* ---- warehouse floor ---- */
 const cv = $("floor"), ctx = cv.getContext("2d");
 let W = 0, H = 0, dpr = 1, col = {};
+const probe = document.createElement("i"); probe.setAttribute("aria-hidden", "true"); probe.style.display = "none"; document.body.append(probe);
 const readColors = () => {
-  const s = getComputedStyle(document.documentElement);
-  col = {bg:s.getPropertyValue("--panel").trim(), line:s.getPropertyValue("--line").trim(), ink:s.getPropertyValue("--ink").trim(), mute:s.getPropertyValue("--mute").trim(), tape:"#ffd21f", sig:s.getPropertyValue("--sig").trim()};
+  // light-dark() values only resolve when applied, so read them back through a probe element
+  const g = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
+  col = {bg:g("--panel"), line:g("--line"), ink:g("--ink"), mute:g("--mute"), tape:"#ffd21f", sig:g("--sig")};
 };
 const size = () => {
   const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
