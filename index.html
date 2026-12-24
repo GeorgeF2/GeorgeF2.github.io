@@ -562,6 +562,7 @@ const C = {
   stats             the numbers
   contact           say hello
   cv                grab the PDF
+  whois &lt;name&gt;      look someone up
   ./deploy --agents
   sudo make it move try it
   clear             clean slate`,
@@ -588,12 +589,45 @@ days → hours <span class="c">✓</span>`) : `usage: time inventory --rfid`,
   sudo: a => a.join(" ") === "make it move" ? (bot.spin = 0.9, bot.boost = 6, setStatus("full speed"), `<span class="c">[sudo] access granted.</span> AMR-01 doing a victory lap. make it move. make it count.`) : `nice try.`,
   "./deploy": a => a.join(" ").includes("agents") ? `wiring AI into systems that actually run <span class="c">✓</span>` : `usage: ./deploy --agents`,
   cv: () => `<a href="Jorge-Perez-CV.pdf" rel="noopener">Jorge-Perez-CV.pdf</a> <span class="m">(opens the PDF)</span>`,
+  whois: a => {
+    const key = (a.join(" ") || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    const rec = FRIENDS[key];
+    if (!key) return `usage: whois &lt;name&gt;`;
+    if (key === "jorge" || key === "jorge perez") return C.whoami();
+    if (!rec) return `whois: no record for "${esc(a.join(" "))}". maybe they haven't been added yet.`;
+    return rec.map(([k, v]) => `<span class="c">${k.padEnd(9)}</span> ${v}`).join("\n");
+  },
   camp: () => `     /\\\n    /  \\    guadalajara has good hills.\n   /_/\\_\\   bring a jacket.`,
   date: () => new Date().toString(),
   echo: a => esc(a.join(" ")),
   history: () => hist.map((h,i) => `${String(i+1).padStart(3)}  ${esc(h)}`).join("\n"),
   exit: () => `you can check out any time you like... but you can never leave. (try "contact")`,
   clear: () => (out.innerHTML = "", null)
+};
+const FRIENDS = {
+  santiago: [
+    ["name:", "Santiago"],
+    ["class:", "Player 2 · Best Man · Margit Slayer"],
+    ["since:", "2014, ITESO"],
+    ["origin:", "didn't like me at first. I annoyed him into being my best friend."],
+    ["notes:", "roasted me in his best man speech at my wedding. introduced me to Elden Ring,"],
+    ["", "then showed up as a summon after Margit beat me for 3 days straight."],
+    ["loot:", "One Light Arrow, our GMTK Game Jam 2019 entry."],
+    ["status:", "<span class=\"p\">still Player 2.</span>"]
+  ],
+  paco: [
+    ["name:", "Paco"],
+    ["class:", "Best Friend · Original Party Member"],
+    ["since:", "high school"],
+    ["notes:", "an amazing person and an incredible friend."],
+    ["status:", "<span class=\"p\">friendship uptime: since high school, zero downtime.</span>"]
+  ],
+  ana: [
+    ["name:", "Ana"],
+    ["class:", "Wife · Best Partner in the Universe"],
+    ["notes:", "amazing mother of 3, and so, so beautiful."],
+    ["status:", "<span class=\"p\">root access to my heart. permanently.</span>"]
+  ]
 };
 const hist = []; let hi = 0;
 const run = raw => {
